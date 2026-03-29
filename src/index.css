@@ -1,0 +1,96 @@
+@import "tailwindcss";
+
+/* 🔥 Animated Background */
+.animated-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+
+  background: linear-gradient(
+    120deg,
+    #02140f,
+    #063d2e,
+    #02140f,
+    #0a2f24
+  );
+
+  background-size: 300% 300%;
+  animation: gradientMove 12s ease infinite;
+}
+
+@keyframes gradientMove {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Base Theme */
+body {
+  @apply text-white font-sans scroll-smooth;
+}
+
+
+
+/* Background Glow Layers */
+.bg-glow {
+  position: absolute;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(200, 208, 205, 0.15), transparent);
+  filter: blur(120px);
+  z-index: 0;
+}
+
+/* Section spacing consistency */
+.section-padding {
+  @apply py-20 md:py-28;
+}
+
+/* Glass effect */
+.glass {
+  @apply bg-white/5 backdrop-blur-lg border border-white/10;
+}
+
+/* Smooth hover */
+.hover-glow:hover {
+  box-shadow: 0 0 30px rgba(0,255,170,0.3);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+section {
+  scroll-margin-top: 80px;
+}
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+
+  #preview-content,
+  #preview-content * {
+    visibility: visible;
+  }
+
+  #preview-content {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+  }
+}
+
+@media print {
+  body {
+    background: white;
+  }
+
+  #preview-content {
+    box-shadow: none;
+    border: none;
+    width: 100%;
+    min-height: auto;
+  }
+}
